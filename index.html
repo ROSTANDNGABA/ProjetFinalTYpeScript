@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event App – Gestion d'évènements</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+    <script type="module" src="dist/main.js"></script>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar Overlay (mobile) -->
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+        
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="#home" class="logo">
+                    <img src="Gemini_Generated_Image_rraqfrraqfrraqfr.png" alt="PYTHAGORAS-Event App Logo" class="logo-img">
+                    <span class="logo-text">PYTHAGORAS-Event App</span>
+                </a>
+            </div>
+            <nav class="sidebar-nav">
+                <ul class="nav-menu" id="nav-menu">
+                    <li>
+                        <a href="#home" class="nav-link active" data-section="home">
+                            <i class="fas fa-home"></i>
+                            <span>Accueil</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#create" class="nav-link" data-section="create">
+                            <i class="fas fa-plus-circle"></i>
+                            <span>Créer un évènement</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#users" class="nav-link" data-section="users">
+                            <i class="fas fa-user-plus"></i>
+                            <span>Utilisateurs</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#filters" class="nav-link" data-section="filters">
+                            <i class="fas fa-filter"></i>
+                            <span>Filtres</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#list" class="nav-link" data-section="list">
+                            <i class="fas fa-list"></i>
+                            <span>Liste des évènements</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="theme-toggle" id="theme-toggle" title="Changer le thème">
+                    <i class="fas fa-moon"></i>
+                    <span>Thème</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="dashboard-content">
+            <header class="dashboard-header">
+                <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+            </header>
+
+            <main class="dashboard-main">
+                <section class="hero" id="home">
+                    <div class="hero-content">
+                        <h1>Organisez vos évènements en quelques clics</h1>
+                        <p>Planifiez, filtrez et ouvrez les inscriptions en temps réel.</p>
+                        <a href="#create" class="cta-button">Créer un évènement</a>
+                    </div>
+                </section>
+
+                <div class="container">
+        <section id="alerts" class="alerts" aria-live="polite"></section>
+
+        <section id="create" class="card">
+            <h2>Nouvel évènement</h2>
+            <form id="event-form" class="form-grid">
+                <label>Intitulé
+                    <input type="text" id="event-title" required />
+                </label>
+                <label>Description
+                    <textarea id="event-description" rows="3" required></textarea>
+                </label>
+                <label>Date et heure
+                    <input type="datetime-local" id="event-date" required />
+                </label>
+                <label>Lieu
+                    <input type="text" id="event-place" required />
+                </label>
+                <label>Catégorie
+                    <select id="event-category" required>
+                        <option value="">Choisir...</option>
+                        <option value="conférence">Conférence</option>
+                        <option value="sport">Sport</option>
+                        <option value="atelier">Atelier</option>
+                        <option value="autre">Autre</option>
+                    </select>
+                </label>
+                <label>Capacité (places)
+                    <input type="number" id="event-capacity" min="1" value="20" required />
+                </label>
+                <button type="submit" class="cta-button">Ajouter</button>
+            </form>
+        </section>
+
+        <section id="users" class="card">
+            <h2>Créer un utilisateur</h2>
+            <form id="user-form" class="form-grid">
+                <label>Nom complet
+                    <input type="text" id="user-name" required />
+                </label>
+                <label>Email institutionnel
+                    <input type="email" id="user-email" required placeholder="exemple@gmail.com" />
+                </label>
+                <button type="submit" class="cta-button">Enregistrer l'utilisateur</button>
+            </form>
+        </section>
+
+        <section id="filters" class="card">
+            <div class="card-header">
+                <h2>Filtrer les évènements</h2>
+                <button id="reset-filters" type="button" class="ghost-btn">Réinitialiser</button>
+            </div>
+            <div class="form-grid">
+                <label>Catégorie
+                    <select id="filter-category">
+                        <option value="">Toutes</option>
+                        <option value="conférence">Conférence</option>
+                        <option value="sport">Sport</option>
+                        <option value="atelier">Atelier</option>
+                        <option value="autre">Autre</option>
+                    </select>
+                </label>
+                <label>Date min
+                    <input type="date" id="filter-date-min" />
+                </label>
+                <label>Date max
+                    <input type="date" id="filter-date-max" />
+                </label>
+            </div>
+        </section>
+
+        <section id="list" class="card">
+            <div class="card-header">
+                <h2>Évènements</h2>
+                <p id="events-count" class="muted"></p>
+            </div>
+            <div id="events-list" class="events-grid">
+                <!-- Cartes évènements générées par main.ts -->
+            </div>
+        </section>
+                </div>
+            </main>
+
+            <footer class="dashboard-footer">
+                <div class="container footer-content">
+                    <div>
+                        <h3>PYTHAGORAS-Event App</h3>
+                        <p>Une application de gestion d'évènements.</p>
+                    </div>
+                    <div>
+                        <h3>Fonctionnalités</h3>
+                        <ul>
+                            <li>Création d'évènements</li>
+                            <li>Filtrage catégorie / date</li>
+                            <li>Détail + inscription</li>
+                            <li>Validation capacité et doublons</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2025 PYTAGORAS-Event App.</p>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <div id="event-modal" class="modal" aria-hidden="true">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close" aria-label="Fermer">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="modal-body">
+                <!-- Contenu détail + formulaire d'inscription injecté par main.ts -->
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
+
